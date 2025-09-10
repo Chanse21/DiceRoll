@@ -265,8 +265,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1, z: 1.0041416}
+  m_Center: {x: -1.0784841e-10, y: 0, z: 0.0020714004}
 --- !u!23 &591761869
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -865,7 +865,7 @@ GameObject:
   - component: {fileID: 1324216393}
   m_Layer: 0
   m_Name: Dice
-  m_TagString: Untagged
+  m_TagString: Dice
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -974,6 +974,9 @@ MonoBehaviour:
   rollForce: 2
   bounceForce: 2
   torqueMagnitude: 2
+  player: {fileID: 2058426616}
+  playerMoveDistance: 3
+  spaceSize: 1
 --- !u!54 &1324216394
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1016,7 +1019,7 @@ GameObject:
   - component: {fileID: 2058426621}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1040,10 +1043,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
+  m_Radius: 0.65582246
+  m_Height: 2.190432
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: -0.030224144, y: -0.020040035, z: 0.011986256}
 --- !u!23 &2058426618
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1137,8 +1140,8 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
+  m_Constraints: 120
+  m_CollisionDetection: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

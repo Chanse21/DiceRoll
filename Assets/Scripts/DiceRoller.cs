@@ -7,7 +7,12 @@ public class DiceRoller : MonoBehaviour
     public float bounceForce = 10f;
     public float torqueMagnitude = 5f;
 
+    public GameObject player;
+    public float playerMoveDistance = 3f;
+    public float spaceSize = 1f;       // How big each "step" is
+
     private Rigidbody rb;
+    private int diceResult = 0;
 
     void Start()
     {
@@ -35,5 +40,81 @@ public class DiceRoller : MonoBehaviour
 
         // Apply a forward force to make it move
         rb.AddForce(transform.forward * rollForce, ForceMode.Impulse);
+
+        // Start waiting for result
+
+        StartCoroutine(WaitForResult());
+
+    }
+
+
+
+    IEnumerator WaitForResult()
+
+    {
+
+        // Wait until dice slows down
+
+        yield return new WaitUntil(() => rb.linearVelocity.magnitude < 0.1f && rb.angularVelocity.magnitude < 0.1f);
+
+
+
+        // Get dice result
+
+        diceResult = GetDiceValue();
+
+        Debug.Log("Dice rolled: " + diceResult);
+
+
+
+        // Move player that many spaces
+
+        if (player != null)
+        {
+            player.transform.position += Vector3.forward * playerMoveDistance;
+        }
+    }
+
+    int GetDiceValue()
+
+    {
+
+        Vector3 up = transform.up;
+
+        Vector3 down = -transform.up;
+
+        Vector3 forward = transform.forward;
+
+        Vector3 back = -transform.forward;
+
+        Vector3 right = transform.right;
+
+        Vector3 left = -transform.right;
+
+
+
+        // Find which face points most upwards
+
+        float maxDot = -1f;
+
+        int value = 0;
+
+
+
+        if (Vector3.Dot(up, Vector3.up) > maxDot) { maxDot = Vector3.Dot(up, Vector3.up); value = 1; }
+
+        if (Vector3.Dot(down, Vector3.up) > maxDot) { maxDot = Vector3.Dot(down, Vector3.up); value = 6; }
+
+        if (Vector3.Dot(forward, Vector3.up) > maxDot) { maxDot = Vector3.Dot(forward, Vector3.up); value = 5; }
+
+        if (Vector3.Dot(back, Vector3.up) > maxDot) { maxDot = Vector3.Dot(back, Vector3.up); value = 2; }
+
+        if (Vector3.Dot(right, Vector3.up) > maxDot) { maxDot = Vector3.Dot(right, Vector3.up); value = 3; }
+
+        if (Vector3.Dot(left, Vector3.up) > maxDot) { maxDot = Vector3.Dot(left, Vector3.up); value = 4; }
+
+
+
+        return value;
     }
 }
