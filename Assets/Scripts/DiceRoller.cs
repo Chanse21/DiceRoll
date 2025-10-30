@@ -1,45 +1,90 @@
-using UnityEngine;
+﻿using UnityEngine;
+
 using System.Collections;
 
+
+
 public class DiceRoller : MonoBehaviour
+
 {
+
     public float rollForce = 5f;
+
     public float bounceForce = 10f;
+
     public float torqueMagnitude = 5f;
 
-    public GameObject player;
-    public float playerMoveDistance = 3f;
+
+
+    public GameObject player;          // Reference to player
+
     public float spaceSize = 1f;       // How big each "step" is
 
+
+
     private Rigidbody rb;
+
     private int diceResult = 0;
 
+
+
     void Start()
+
     {
+
         rb = GetComponent<Rigidbody>();
-        // Optional: Freeze rotation on specific axes if you want to limit how it rolls
-        // rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ; 
+
     }
+
+
 
     void Update()
+
     {
+
         if (Input.GetKeyDown(KeyCode.Space))
+
         {
+
             RollDice();
+
         }
+
     }
 
+
+
     void RollDice()
+
     {
-        // Apply an upward force to make it jump
+
+        // Apply an upward force
+
         rb.AddForce(Vector3.up * bounceForce, ForceMode.Impulse);
 
-        // Apply a random torque for rolling effect
-        Vector3 randomTorque = new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), Random.Range(-1f, 1f));
+
+
+        // Apply random torque
+
+        Vector3 randomTorque = new Vector3(
+
+            Random.Range(-1f, 1f),
+
+            Random.Range(-1f, 1f),
+
+            Random.Range(-1f, 1f)
+
+        );
+
         rb.AddTorque(randomTorque * torqueMagnitude, ForceMode.Impulse);
 
-        // Apply a forward force to make it move
+
+
+        // Apply a forward force
+
         rb.AddForce(transform.forward * rollForce, ForceMode.Impulse);
+
+
 
         // Start waiting for result
 
@@ -70,10 +115,16 @@ public class DiceRoller : MonoBehaviour
         // Move player that many spaces
 
         if (player != null)
+
         {
-            player.transform.position += Vector3.forward * playerMoveDistance;
+
+            player.transform.position += Vector3.forward * spaceSize * diceResult;
+
         }
+
     }
+
+
 
     int GetDiceValue()
 
@@ -116,5 +167,7 @@ public class DiceRoller : MonoBehaviour
 
 
         return value;
+
     }
+
 }
